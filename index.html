@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hana Hosting | Reliable Web Hosting in Ethiopia</title>
+
+    <style>
+        :root {
+            --purple-dark: #3b0f78;
+            --purple: #6a2bd9;
+            --purple-light: #9b5cff;
+            --pink: #ff5fa2;
+            --pink-dark: #e64a8d;
+            --peach: #ffb38a;
+            --mint: #2ee6c5;
+            --ink: #2a1450;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--purple);
+            color: white;
+        }
+
+        a { text-decoration: none; color: white; }
+
+        .hero {
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(150deg, var(--purple-dark) 0%, var(--purple) 55%, var(--purple-light) 100%);
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo { font-size: 30px; font-weight: bold; }
+        .logo span { color: var(--pink); }
+        .logo em { color: var(--peach); font-style: normal; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: color .2s, border-color .2s;
+        }
+
+        .nav-links a:hover { color: var(--pink); border-bottom-color: var(--pink); }
+        .nav-links a.login { border-bottom: 0; }
+
+        .login {
+            background: var(--pink);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .nav-links a.login:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            min-height: 75vh;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .1);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: .5px;
+        }
+
+        h1 { font-size: 38px; line-height: 1.25; margin: 0 0 16px; }
+
+        h1 span {
+            display: block;
+            background: linear-gradient(90deg, var(--mint), var(--peach));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .description { line-height: 1.6; color: #eee6ff; }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: transform .2s, box-shadow .2s, background .2s;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .3); }
+        .btn-main { background: var(--mint); color: #053a30; }
+        .btn-outline { border: 2px solid rgba(255, 255, 255, .55); }
+        .btn-outline:hover { background: rgba(255, 255, 255, .12); }
+
+        .locations { margin-top: 25px; }
+        .flags { font-size: 22px; margin-top: 10px; }
+
+        .card {
+            position: relative;
+            max-width: 320px;
+            width: 100%;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            color: var(--ink);
+            border-radius: 12px;
+            border: 3px solid var(--pink);
+            box-shadow: 0 18px 40px rgba(30, 5, 80, .4);
+            transition: transform .3s;
+        }
+
+        .card:hover { transform: translateY(-6px); }
+        .card h2 { font-size: 20px; }
+
+        .popular {
+            text-align: right;
+            color: var(--pink-dark);
+            font-weight: bold;
+        }
+
+        .features {
+            padding-left: 0;
+            list-style: none;
+            line-height: 2;
+            color: #5a4a78;
+        }
+
+        .features li::before {
+            content: "✔";
+            margin-right: 8px;
+            color: #12b89a;
+            font-weight: bold;
+        }
+
+        .price { font-size: 32px; font-weight: bold; margin: 20px 0 4px; }
+        .price small { font-size: 12px; }
+
+        .guarantee {
+            margin-bottom: 18px;
+            color: #12a085;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .order {
+            display: block;
+            background: var(--pink);
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background .2s, transform .2s;
+        }
+
+        .order:hover { background: var(--pink-dark); transform: translateY(-2px); }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: white;
+            border-radius: 50% 50% 0 0;
+            z-index: 1;
+        }
+
+        @media (max-width: 800px) {
+            .navbar { flex-direction: column; align-items: flex-start; }
+
+            .content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 0;
+                gap: 30px;
+            }
+
+            h1 { font-size: 30px; }
+            .buttons { justify-content: center; }
+            .card { text-align: left; }
+            .nav-links { gap: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="hero">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <span>Hana</span> <em>HOST</em>
+                </a>
+
+                <div class="nav-links">
+                    <a href="#">HOSTING PLANS</a>
+                    <a href="#">VPS SERVERS</a>
+                    <a href="#">PRICING</a>
+                    <a href="#">GUIDES</a>
+                    <a href="#">CONTACT US</a>
+                    <a href="#" class="login">CLIENT LOGIN</a>
+                </div>
+            </nav>
+
+            <div class="content">
+                <div class="hero-copy">
+                    <span class="badge">⚡ 99.9% UPTIME GUARANTEE</span>
+
+                    <h1>
+                        Reliable Web Hosting for
+                        <span>Ethiopia's Ambitious Brands.</span>
+                    </h1>
+
+                    <p class="description">
+                        Powerful, secure hosting built by Hana. Blazing-fast NVMe
+                        storage, free SSL, and friendly support so you can launch
+                        your website with confidence.
+                    </p>
+
+                    <div class="buttons">
+                        <a href="#" class="btn btn-main">Start Now</a>
+                        <a href="#" class="btn btn-outline">Compare Plans</a>
+                    </div>
+
+                    <div class="locations">
+                        Data Center Locations:
+                        <div class="flags">🇬🇧 🇺🇸 🇩🇪 🇳🇱</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="popular">★ MOST POPULAR</div>
+                    <h2>Hana ADVANCED Package</h2>
+
+                    <ul class="features">
+                        <li>Unlimited NVMe Storage</li>
+                        <li>Unlimited Data Transfer</li>
+                        <li>Unlimited Mail Accounts</li>
+                        <li>Free .COM Domain</li>
+                        <li>Free SSL Certificate</li>
+                        <li>24/7 Customer Support</li>
+                        <li>Managed via cPanel</li>
+                    </ul>
+
+                    <div class="price">6,800 <small>ETB / yr</small></div>
+                    <div class="guarantee">30-day money-back guarantee</div>
+
+                    <a href="#" class="order">ORDER NOW</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave"></div>
+    </section>
+</body>
+</html>
